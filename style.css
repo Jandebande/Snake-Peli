@@ -1,25 +1,30 @@
+* { box-sizing: border-box; }
 body {
-    margin: 0;
-    background: #171717;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #203b2c 0, #111b17 48%, #0b100e 100%);
+  color: #f2f7f1;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
-
-h1 {
-    margin-top: 20px;
-    letter-spacing: 4px;
-}
-
-#game-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-canvas {
-    background: #252525;
-    border: 3px solid #ffffff;
-    max-width: 95vw;
-    max-height: 80vh;
-}
+.page { width: min(94vw, 560px); margin: 0 auto; padding: 18px 0 24px; }
+h1 { margin: 5px 0 4px; letter-spacing: 5px; font-size: clamp(28px, 7vw, 42px); color: #7ee787; }
+.subtitle { margin: 0 auto 17px; color: #b9c9bd; font-size: 13px; }
+.hud { display: flex; justify-content: space-between; gap: 8px; margin: 0 auto 10px; }
+.hud div { flex: 1; background: #1b2b22; border: 1px solid #355440; border-radius: 10px; padding: 8px 4px; }
+.hud-label { display: block; color: #9eb4a3; font-size: 10px; letter-spacing: 1px; margin-bottom: 4px; }
+.hud strong { font-size: 20px; color: #fff; }
+#game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; background: #1b3024; border: 2px solid #6c9875; border-radius: 12px; box-shadow: 0 12px 35px #0008; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: #07110dcc; border-radius: 12px; }
+.overlay.hidden { display: none; }
+.panel { width: min(100%, 360px); padding: 25px 20px; border: 1px solid #527b5d; border-radius: 14px; background: #17271eeF; box-shadow: 0 10px 35px #0008; }
+.panel h2 { margin: 0 0 10px; color: #8bea91; }
+.panel p { color: #d0ddd2; line-height: 1.5; font-size: 14px; }
+button { border: 0; border-radius: 10px; background: #62d66e; color: #102015; font-weight: 800; cursor: pointer; }
+#start-button { padding: 13px 22px; margin-top: 8px; letter-spacing: 1px; }
+button:active { transform: scale(.97); }
+.touch-controls { display: flex; justify-content: center; gap: 22px; margin: 12px auto 4px; }
+.touch-controls button { width: 105px; height: 48px; font-size: 22px; background: #294b34; color: #e8ffea; border: 1px solid #63936d; touch-action: none; }
+.help { margin: 8px 0 0; color: #9fb3a3; font-size: 12px; }
+@media (min-width: 700px) { .touch-controls { display: none; } }

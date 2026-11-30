@@ -1,23 +1,45 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake runner</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Runner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <h1>Snake Runner</h1>
+  <main class="page">
+    <header>
+      <h1>SNAKE RUNNER</h1>
+      <p class="subtitle">Väistele esteitä. Kerää omenoita. Yritä päästä mahdollisimman pitkälle.</p>
+    </header>
+
+    <section class="hud" aria-live="polite">
+      <div><span class="hud-label">PISTEET</span><strong id="score">0</strong></div>
+      <div><span class="hud-label">NOPEUS</span><strong id="speed">1.0x</strong></div>
+      <div><span class="hud-label">ENNÄTYS</span><strong id="best">0</strong></div>
+    </section>
 
     <div id="game-container">
-        <canvas id="gameCanvas" width="500" height="700"></canvas>
+      <canvas id="gameCanvas" width="500" height="700" aria-label="Snake Runner -pelialue"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h2 id="overlay-title">Valmis juoksemaan?</h2>
+          <p id="overlay-text">Liiku nuolinäppäimillä tai A- ja D-näppäimillä. Puhelimella voit käyttää alareunan nappeja.</p>
+          <button id="start-button">ALOITA PELI</button>
+        </div>
+      </div>
     </div>
 
-    <script src="js/player.js"></script>
-    <script src="js/world.js"></script>
-    <script src="js/obstacles.js"></script>
-    <script src="js/game.js"></script>
-    
+    <nav class="touch-controls" aria-label="Kosketusohjaimet">
+      <button id="left-button" aria-label="Vasemmalle">◀</button>
+      <button id="right-button" aria-label="Oikealle">▶</button>
+    </nav>
+    <p class="help">Ohjaus: ← → tai A / D · Kerää 🍎 ja väistä kiviä</p>
+  </main>
+
+  <script src="js/player.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>
